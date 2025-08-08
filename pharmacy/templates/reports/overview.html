@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Reports - Chemist Portal{% endblock %}
+{% block content %}
+<h2>Reports</h2>
+<div class="grid cols-2">
+  <div class="panel">
+    <h3 style="margin-top:0;">Today Revenue</h3>
+    <div style="font-size:28px; font-weight:700;">KES {{ total_revenue_today|default:0 }}</div>
+  </div>
+  <div class="panel">
+    <h3 style="margin-top:0;">Low Stock</h3>
+    <ul>
+      {% for p in low_stock %}
+      <li>{{ p.name }} ({{ p.quantity }})</li>
+      {% empty %}
+      <li>All products well stocked</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="panel">
+    <h3 style="margin-top:0;">Expired</h3>
+    <ul>
+      {% for p in expired %}
+      <li>{{ p.name }} - expired {{ p.expiry_date }}</li>
+      {% empty %}
+      <li>No expired items</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}

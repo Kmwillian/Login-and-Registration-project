@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Sale {{ sale.id }} - Chemist Portal{% endblock %}
+{% block content %}
+<div class="panel" style="max-width:720px;">
+  <h3 style="margin-top:0;">Sale #{{ sale.id }}</h3>
+  <table class="table">
+    <thead><tr><th>Product</th><th>Qty</th><th>Unit</th><th>Total</th></tr></thead>
+    <tbody>
+      {% for it in sale.items.all %}
+      <tr><td>{{ it.product.name }}</td><td>{{ it.quantity }}</td><td>{{ it.unit_price }}</td><td>{{ it.total_price }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div style="text-align:right; font-weight:700;">Grand Total: KES {{ sale.total_amount }}</div>
+  <div style="margin-top:10px;"><a class="btn secondary" href="/sales/pos/">New Sale</a></div>
+</div>
+{% endblock %}

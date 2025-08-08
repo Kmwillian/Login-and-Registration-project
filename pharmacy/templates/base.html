@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Chemist Portal{% endblock %}</title>
+  <script src="https://unpkg.com/htmx.org@1.9.12" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: {{ BRAND.primary|default:'#3B82F6' }};
+      --primary-dark: {{ BRAND.primary_dark|default:'#1E3A8A' }};
+      --green: {{ BRAND.accent_green|default:'#10B981' }};
+      --orange: {{ BRAND.accent_orange|default:'#F59E0B' }};
+      --red: {{ BRAND.accent_red|default:'#EF4444' }};
+      --sidebar-start: {{ BRAND.sidebar_gradient_start|default:'#1E3A8A' }};
+      --sidebar-end: {{ BRAND.sidebar_gradient_end|default:'#2563EB' }};
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #f6f8fb; color: #1f2937; }
+    .layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+    .sidebar { background: linear-gradient(180deg, var(--sidebar-start), var(--sidebar-end)); color: #fff; padding: 20px 16px; }
+    .sidebar .brand { font-weight: 700; font-size: 18px; padding: 14px 12px; border-radius: 10px; background: rgba(255,255,255,0.08); display: flex; align-items: center; gap: 10px; }
+    .nav a { display: flex; align-items: center; gap: 10px; color: #e5e7eb; text-decoration: none; padding: 10px 12px; border-radius: 8px; margin: 4px 0; }
+    .nav a:hover, .nav a.active { background: rgba(255,255,255,0.12); color: #fff; }
+    .content { padding: 24px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .card.purple { background: #6d71ff; color: #fff; }
+    .card.green { background: var(--green); color: #fff; }
+    .card.orange { background: var(--orange); color: #fff; }
+    .card.red { background: var(--red); color: #fff; }
+    .btn { background: var(--primary); color: #fff; border: 0; padding: 10px 14px; border-radius: 8px; cursor: pointer; }
+    .btn.secondary { background: #e5e7eb; color: #111827; }
+    .table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; }
+    .table th, .table td { padding: 10px 12px; border-bottom: 1px solid #eef2f7; text-align: left; }
+    .badge { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .badge.ok { background: rgba(16,185,129,0.15); color: #065f46; }
+    .badge.low { background: rgba(245,158,11,0.15); color: #92400e; }
+    .badge.out { background: rgba(239,68,68,0.15); color: #7f1d1d; }
+    .grid { display: grid; gap: 14px; }
+    .grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .input, select { width: 100%; padding: 10px 12px; border: 1px solid #e5e7eb; border-radius: 8px; }
+    .panel { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } .sidebar { display:none } }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">💊 Chemist Portal</div>
+      <nav class="nav" style="margin-top: 10px;">
+        <a href="/" class="{% if request.resolver_match.namespace == 'dashboard' %}active{% endif %}">Dashboard</a>
+        <a href="/inventory/" class="{% if request.resolver_match.namespace == 'inventory' %}active{% endif %}">Products</a>
+        <a href="/sales/pos/" class="{% if request.resolver_match.url_name == 'pos' %}active{% endif %}">Point of Sale</a>
+        <a href="/suppliers/" class="{% if request.resolver_match.namespace == 'suppliers' %}active{% endif %}">Suppliers</a>
+        <a href="/reports/" class="{% if request.resolver_match.namespace == 'reports' %}active{% endif %}">Reports</a>
+        <a href="/accounts/logout/">Logout</a>
+      </nav>
+    </aside>
+    <main class="content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

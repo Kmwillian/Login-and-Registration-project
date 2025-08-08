@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}{{ product|default_if_none:'Add' }} Product - Chemist Portal{% endblock %}
+{% block content %}
+<div class="panel" style="max-width:640px;">
+  <h3 style="margin-top:0;">{% if product %}Edit{% else %}Add{% endif %} Product</h3>
+  <form method="post">{% csrf_token %}
+    <div class="grid cols-2">
+      <div>
+        <label>SKU</label>
+        <input class="input" name="sku" value="{{ product.sku }}" {% if product %}readonly{% endif %} required>
+      </div>
+      <div>
+        <label>Name</label>
+        <input class="input" name="name" value="{{ product.name }}" required>
+      </div>
+      <div>
+        <label>Price</label>
+        <input class="input" name="selling_price" value="{{ product.selling_price }}" required>
+      </div>
+      <div>
+        <label>Reorder Level</label>
+        <input class="input" name="reorder_level" value="{{ product.reorder_level|default:5 }}">
+      </div>
+    </div>
+    <div style="margin-top:10px;">
+      <button class="btn">Save</button>
+      <a class="btn secondary" href="/inventory/">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

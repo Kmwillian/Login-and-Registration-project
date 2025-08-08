@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Stock - Chemist Portal{% endblock %}
+{% block content %}
+<div class="panel" style="max-width:480px;">
+  <h3 style="margin-top:0;">Adjust Stock: {{ product.name }}</h3>
+  <form method="post">{% csrf_token %}
+    <label>Change by (use negative to reduce)</label>
+    <input class="input" type="number" name="delta" value="0">
+    <div style="margin-top:10px;">
+      <button class="btn">Update Stock</button>
+      <a class="btn secondary" href="/inventory/">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
