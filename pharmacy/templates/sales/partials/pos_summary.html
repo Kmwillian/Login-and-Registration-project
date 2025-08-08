@@ -1,0 +1,14 @@
+<div>
+  <div style="font-weight:700; font-size:20px;">Total: KES {{ sale.total_amount|default:0 }}</div>
+  <form method="post" action="/sales/pos/pay/" style="margin-top:10px;">{% csrf_token %}
+    <div class="grid">
+      <select name="method" class="input">
+        <option value="cash">Cash</option>
+        <option value="mpesa">M-Pesa</option>
+      </select>
+      <input class="input" name="amount" placeholder="Amount tendered" required>
+      <input class="input" name="reference" placeholder="Reference (for M-Pesa)">
+    </div>
+    <div style="margin-top:8px;"><button class="btn" type="submit">Complete Sale</button></div>
+  </form>
+</div>

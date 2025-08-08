@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Point of Sale - Chemist Portal{% endblock %}
+{% block content %}
+<div class="grid cols-2">
+  <div class="panel">
+    <h3 style="margin-top:0;">Scan / Add Item</h3>
+    <form hx-post="/sales/pos/add/" hx-target="#pos-items" hx-swap="outerHTML">
+      {% csrf_token %}
+      <div class="grid cols-2">
+        <input class="input" name="sku" placeholder="Product SKU" autofocus required>
+        <input class="input" type="number" name="qty" value="1" min="1">
+      </div>
+      <div style="margin-top:8px;"><button class="btn" type="submit">Add</button></div>
+    </form>
+    <div id="pos-items">
+      {% include 'sales/partials/pos_items.html' %}
+    </div>
+  </div>
+  <div class="panel">
+    <h3 style="margin-top:0;">Summary</h3>
+    <div id="pos-summary" hx-get="/sales/pos/summary/" hx-trigger="load, itemAdded from:#pos-items" hx-swap="innerHTML"></div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - Chemist Portal{% endblock %}
+{% block content %}
+<div class="topbar">
+  <h2>Dashboard</h2>
+  <div>Welcome, {{ request.user.username }}</div>
+</div>
+<div class="cards">
+  <div class="card purple"><div>Total Products</div><div style="font-size:26px; font-weight:700;">{{ total_products }}</div></div>
+  <div class="card green"><div>Today's Sales</div><div style="font-size:26px; font-weight:700;">KES {{ todays_sales_amount|default:0 }}</div></div>
+  <div class="card orange"><div>Low Stock Items</div><div style="font-size:26px; font-weight:700;">{{ low_stock_count }}</div></div>
+  <div class="card red"><div>Expired Products</div><div style="font-size:26px; font-weight:700;">{{ expired_count }}</div></div>
+</div>
+<div class="grid" style="margin-top:16px;">
+  <div class="panel">
+    <h3 style="margin-top:0;">Quick Actions</h3>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a class="btn" href="/inventory/add/">+ Add Product</a>
+      <a class="btn secondary" href="/sales/pos/">New Sale</a>
+      <a class="btn secondary" href="/reports/">View Reports</a>
+      <a class="btn secondary" href="/inventory/">Search Products</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

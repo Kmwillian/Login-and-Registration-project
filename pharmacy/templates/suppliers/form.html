@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Add Supplier - Chemist Portal{% endblock %}
+{% block content %}
+<div class="panel" style="max-width:520px;">
+  <h3 style="margin-top:0;">Add Supplier</h3>
+  <form method="post">{% csrf_token %}
+    <div class="grid">
+      <input class="input" name="name" placeholder="Supplier Name" required>
+      <input class="input" name="email" placeholder="Email">
+      <input class="input" name="phone" placeholder="Phone">
+    </div>
+    <div style="margin-top:10px;">
+      <button class="btn">Save</button>
+      <a class="btn secondary" href="/suppliers/">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
